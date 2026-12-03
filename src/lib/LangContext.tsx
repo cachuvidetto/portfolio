@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useCallback, ReactNode } from "react";
+import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from "react";
 import { translations, Locale } from "@/lib/translations";
 
 type TranslationType = (typeof translations)[Locale];
@@ -14,11 +14,22 @@ interface LangContextType {
 
 const LangContext = createContext<LangContextType | null>(null);
 
+const STORAGE_KEY = "portfolio-locale";
+
 export function LangProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>("en");
 
+  useEffect(() => {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === "en" || stored === "ar") setLocale(stored);
+  }, []);
+
   const toggleLocale = useCallback(() => {
-    setLocale((prev) => (prev === "en" ? "ar" : "en"));
+    setLocale((prev) => {
+      const next = prev === "en" ? "ar" : "en";
+      window.localStorage.setItem(STORAGE_KEY, next);
+      return next;
+    });
   }, []);
 
   const t = translations[locale];

@@ -8,7 +8,9 @@ import Hero from "@/components/Hero";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
+import Achievements from "@/components/Achievements";
 import Contact from "@/components/Contact";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 function PortfolioContent() {
   const { dir } = useLang();
@@ -21,7 +23,9 @@ function PortfolioContent() {
       <Skills />
       <Projects />
       <Experience />
+      <Achievements />
       <Contact />
+      <WhatsAppFloat />
 
       {/* Background Glow Orbs */}
       <div className="glow-orb w-[500px] h-[500px] bg-[var(--color-glow)] bottom-[30%] left-[-200px]" />
