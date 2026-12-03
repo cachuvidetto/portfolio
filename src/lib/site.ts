@@ -1,17 +1,25 @@
 /**
  * Canonical site URL used for Open Graph tags, the sitemap and robots.txt.
  *
- * On Vercel the production domain is injected at build time, so the metadata
- * always follows whatever domain is attached to the project. Set
- * NEXT_PUBLIC_SITE_URL to override it (e.g. a custom domain in local builds).
+ * Vercel's VERCEL_PROJECT_PRODUCTION_URL can point at a frozen deployment
+ * domain (e.g. project-abc123hash.vercel.app), which is a poor canonical URL
+ * for search engines. We therefore prefer an explicit NEXT_PUBLIC_SITE_URL,
+ * then a real custom domain injected by Vercel, and only then the stable
+ * project domain.
  */
-const fallback = "http://localhost:3000";
+const PRODUCTION_URL = "https://portfolio-a-z-pro.vercel.app";
 
-export const SITE_URL = (
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+// Deployment-specific domains carry a short random hash suffix.
+const isDeploymentDomain = vercelUrl
+  ? /-[a-z0-9]{8,}\.vercel\.app$/i.test(vercelUrl)
+  : false;
+
+const canonical =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : fallback)
-).replace(/\/$/, "");
+  (vercelUrl && !isDeploymentDomain ? `https://${vercelUrl}` : "") ||
+  (process.env.NODE_ENV === "production" ? PRODUCTION_URL : "http://localhost:3000");
+
+export const SITE_URL = canonical.replace(/\/$/, "");
 
 export const SITE_NAME = "Alaa Zayood";
