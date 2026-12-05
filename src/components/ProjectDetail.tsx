@@ -129,6 +129,29 @@ export default function ProjectDetail({ project }: { project: Project }) {
           </div>
         </motion.div>
 
+        {/* ═══ DEMO VIDEO ═══ */}
+        {project.videoEmbedId && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className={`mt-8 rounded-2xl overflow-hidden border border-[var(--color-border)] bg-black/50 shadow-inner ${
+              project.videoAspect === "vertical"
+                ? "mx-auto w-full max-w-[320px] aspect-[9/16]"
+                : "w-full aspect-video"
+            }`}
+          >
+            <iframe
+              className="w-full h-full"
+              src={`https://www.youtube-nocookie.com/embed/${project.videoEmbedId}`}
+              title={`${project.title.en} demo video`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              loading="lazy"
+            />
+          </motion.div>
+        )}
+
         {/* ═══ SECTIONS ═══ */}
         {project.sections && project.sections.length > 0 && (
           <div className="mt-14 space-y-5">

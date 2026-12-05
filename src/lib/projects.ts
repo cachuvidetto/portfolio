@@ -25,6 +25,7 @@ export interface Project {
   githubUrl?: string;
   videoUrl?: string;
   videoEmbedId?: string;
+  videoAspect?: "horizontal" | "vertical";
   featured?: boolean;
   sections?: ProjectSection[];
 }
@@ -223,6 +224,9 @@ export const PROJECTS: Project[] = [
     icon: "bag",
     badge: { en: "Live App", ar: "تطبيق مباشر" },
     demoUrl: "https://boutiquo.vercel.app/",
+    videoUrl: "https://www.youtube.com/shorts/AYUer4T2w5k",
+    videoEmbedId: "AYUer4T2w5k",
+    videoAspect: "vertical",
     tags: ["PWA", "Offline-First", "POS", "Barcode", "Apparel", "USD Pricing", "Arabic RTL"],
     sections: [
       {
